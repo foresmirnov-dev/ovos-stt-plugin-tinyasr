@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-stt-plugin-tinyasr"
+dynamic = ["version"]
+description = "Ultra-lightweight offline TinyASR speech-to-text and language-ID plugin for OpenVoiceOS"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    {name = "foresmirnov-dev", email = "308812133+foresmirnov-dev@users.noreply.github.com"},
+]
+keywords = ["OpenVoiceOS", "ovos", "mycroft", "plugin", "stt", "tinyasr", "offline"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "ovos-plugin-manager>=2.1.1,<3.0.0",
+    "ovos-utils>=0.8.4,<1.0.0",
+    "numpy>=1.24",
+]
+
+[project.urls]
+Homepage = "https://github.com/foresmirnov-dev/ovos-stt-plugin-tinyasr"
+Repository = "https://github.com/foresmirnov-dev/ovos-stt-plugin-tinyasr"
+Issues = "https://github.com/foresmirnov-dev/ovos-stt-plugin-tinyasr/issues"
+Changelog = "https://github.com/foresmirnov-dev/ovos-stt-plugin-tinyasr/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8",
+]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+    "build>=1.2",
+    "twine>=5",
+]
+
+[project.entry-points."opm.stt"]
+"ovos-stt-plugin-tinyasr" = "ovos_stt_plugin_tinyasr:TinyASRSTT"
+
+[project.entry-points."opm.stt.config"]
+"ovos-stt-plugin-tinyasr.config" = "ovos_stt_plugin_tinyasr:TinyASRSTTConfig"
+
+[project.entry-points."opm.transformer.audio"]
+"ovos-audio-transformer-plugin-tinyasr" = "ovos_stt_plugin_tinyasr:TinyASRLangClassifier"
+
+[project.entry-points."opm.transformer.audio.config"]
+"ovos-audio-transformer-plugin-tinyasr.config" = "ovos_stt_plugin_tinyasr:TinyASRLangClassifierConfig"
+
+[tool.setuptools.dynamic]
+version = {attr = "ovos_stt_plugin_tinyasr.version.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ovos_stt_plugin_tinyasr*"]
+exclude = ["tests", "tests.*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "native: tests requiring libtinyasr.so.0 and TinyASR model files on disk",
+]
